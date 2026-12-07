@@ -1,7 +1,11 @@
 {
+  "workspaces": ["apps/*", "packages/*"],
   "devDependencies": {
+    "@nx/js": "^24.1.1",
+    "@swc/helpers": "~0.5.18",
     "@typescript/native": "npm:typescript@^7.0.2",
     "nx": "24.1.1",
     "typescript": "npm:@typescript/typescript6@^6.0.2"
-  }
+  },
+  "dependencies": {}
 }
