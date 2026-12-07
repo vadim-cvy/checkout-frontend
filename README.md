@@ -2,15 +2,11 @@
 
 Frontend integration of Stripe/Paypal/Braintree Checkout project.
 
-**By Vadim Cherepenichev.**
+_By Vadim Cherepenichev._
 
----
-
-## Table of Contents:
+**Table of Contents:**
 
 1. [Features](#features)
-
----
 
 ## Features
 
