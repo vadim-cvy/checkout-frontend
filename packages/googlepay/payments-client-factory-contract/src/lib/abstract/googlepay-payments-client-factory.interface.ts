@@ -1,5 +1,8 @@
-import type { TGooglepayPaymentsClient } from "googlepay-payments-client-contract";
+import type { IGooglepayMakePaymentsClientOptions } from "./googlepay-make-payments-client-options.interface";
+import { TGooglepayMakePaymentsClientResult } from "./googlepay-make-payments-client-result.type";
 
 export interface IGooglepayPaymentsClientFactory {
-  loadPaymentsClient(): Promise<TGooglepayPaymentsClient>;
+  makePaymentsClient(
+    options: IGooglepayMakePaymentsClientOptions,
+  ): Promise<TGooglepayMakePaymentsClientResult>;
 }
