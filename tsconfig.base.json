@@ -1,5 +1,7 @@
 {
   "compilerOptions": {
+    "module": "esnext",
+    "importHelpers": true,
     "strict": true,
     "noUncheckedIndexedAccess": true,
     "exactOptionalPropertyTypes": true,
@@ -9,6 +11,15 @@
     "noUnusedParameters": true,
     "noFallthroughCasesInSwitch": true,
     "noPropertyAccessFromIndexSignature": true,
-    "noUncheckedSideEffectImports": true
+    "noUncheckedSideEffectImports": true,
+    "paths": {
+      "web-scripts-loader": ["./packages/web-scripts-loader/src/index.ts"],
+      "web-scripts-loader-impl": [
+        "./packages/web-scripts-loader-impl/src/index.ts"
+      ],
+      "web-scripts-loader-mocks-impl": [
+        "./packages/web-scripts-loader-mocks-impl/src/index.ts"
+      ]
+    }
   }
 }
