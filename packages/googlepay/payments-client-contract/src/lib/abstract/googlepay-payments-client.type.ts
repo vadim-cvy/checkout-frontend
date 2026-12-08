@@ -1,0 +1,1 @@
+export type TGooglepayPaymentsClient = google.payments.api.PaymentsClient;
