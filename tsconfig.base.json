@@ -22,6 +22,9 @@
       ],
       "googlepay-payments-client-contract": [
         "./packages/googlepay/payments-client-contract/src/index.ts"
+      ],
+      "googlepay-payments-client-factory-contract": [
+        "./packages/googlepay/payments-client-factory-contract/src/index.ts"
       ]
     }
   }
