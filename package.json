@@ -9,6 +9,7 @@
     "@types/googlepay": "0.7.13",
     "@typescript/native": "npm:typescript@^7.0.2",
     "nx": "24.1.1",
+    "type-fest": "6.0.3",
     "typescript": "npm:@typescript/typescript6@^6.0.2"
   }
 }
