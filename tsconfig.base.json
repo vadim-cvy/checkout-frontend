@@ -34,6 +34,9 @@
       "googlepay-api-request-base-params-contract": [
         "./packages/googlepay/api-request-base-params-contract/src/index.ts"
       ],
+      "googlepay-api-request-params-builder-contract": [
+        "./packages/googlepay/api-request-params-builder-contract/src/index.ts"
+      ],
       "googlepay-readiness-checker-contract": [
         "./packages/googlepay/readiness-checker-contract/src/index.ts"
       ]
