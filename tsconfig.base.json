@@ -13,7 +13,9 @@
     "noPropertyAccessFromIndexSignature": true,
     "noUncheckedSideEffectImports": true,
     "paths": {
-      "web-scripts-loader-contract": ["./packages/web-scripts-loader/contract/src/index.ts"],
+      "web-scripts-loader-contract": [
+        "./packages/web-scripts-loader/contract/src/index.ts"
+      ],
       "web-scripts-loader-dynamic": [
         "./packages/web-scripts-loader/dynamic/src/index.ts"
       ],
@@ -31,6 +33,9 @@
       ],
       "googlepay-api-request-base-params-contract": [
         "./packages/googlepay/api-request-base-params-contract/src/index.ts"
+      ],
+      "googlepay-readiness-checker-contract": [
+        "./packages/googlepay/readiness-checker-contract/src/index.ts"
       ]
     }
   }
