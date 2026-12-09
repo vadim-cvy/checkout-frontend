@@ -1,6 +1,18 @@
 import { IWebScriptsLoader } from 'web-scripts-loader-contract'
 
 export class WebScriptsLoaderDynamic implements IWebScriptsLoader {
+  private static instance?: WebScriptsLoaderDynamic
+
+  public static getInstance(): WebScriptsLoaderDynamic {
+    if (!this.instance) {
+      this.instance = new this()
+    }
+
+    return this.instance
+  }
+
+  private constructor() {}
+
   private readonly scriptPromises = new Map<string, Promise<boolean>>()
 
   public async loadScript(url: string): Promise<boolean> {
