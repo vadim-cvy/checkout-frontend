@@ -1,3 +1,3 @@
 # googlepay-readiness-checker-contract
 
-This library was generated with [Nx](https://nx.dev).
+Creates a contract for class that must determine a device/client ability to return a form of payment from the Google Pay API.
