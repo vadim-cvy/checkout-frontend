@@ -24,5 +24,28 @@ describe('WebScriptsLoaderDynamic', () => {
         script.remove();
       }
     });
+
+    it('creates only 1 script tag when called with the same url', async () => {
+      const loader = new WebScriptsLoaderDynamic();
+      const src = '/create-one-script-tag.js';
+      const selector = `script[src="${src}"]`;
+      const findScripts = () => document.head.querySelectorAll<HTMLScriptElement>(selector);
+
+      for (let i = 0; i <= 1; i++) {
+        loader.loadScript(src)
+      }
+
+      expect(findScripts()).toHaveLength(1);
+    });
+
+    it('returns the same promise when called with the same url', async () => {
+      const loader = new WebScriptsLoaderDynamic();
+      const src = '/return-same-promise.js';
+
+      const first = loader.loadScript(src)
+      const second = loader.loadScript(src)
+
+      expect(first).toStrictEqual(second)
+    });
   });
 });
