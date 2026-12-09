@@ -6,6 +6,7 @@ describe('GooglepayReadinessChecker', () => {
     it('should return a payments client instance when the script is loaded successfully', async () => {
       const scriptsLoader = new WebScriptsLoaderDynamic();
 
+      // @ts-expect-error private constructor is accessed intentionally
       const factory = new GooglepayPaymentsClientFactory(
         scriptsLoader,
         jsdom.window,

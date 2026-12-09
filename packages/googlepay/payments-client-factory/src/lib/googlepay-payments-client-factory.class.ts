@@ -1,20 +1,34 @@
 import { IGooglepayMakePaymentsClientOptions, IGooglepayPaymentsClientFactory, TGooglepayMakePaymentsClientResult } from "googlepay-payments-client-factory-contract";
-import { IWebScriptsLoader } from "web-scripts-loader-contract";
 import { TGooglepayPaymentsClient } from 'googlepay-payments-client-contract';
+import { IGooglepayPaymentsClientFactoryGetInstanceOptions } from "./abstract/googlepay-payments-client-factory-get-instance-options.interface";
 
 export class GooglepayPaymentsClientFactory implements IGooglepayPaymentsClientFactory {
+  private static instance?: GooglepayPaymentsClientFactory
+
+  public static getInstance(
+    options: IGooglepayPaymentsClientFactoryGetInstanceOptions
+  ): GooglepayPaymentsClientFactory {
+    if (!this.instance) {
+      this.instance = new this(options)
+    }
+
+    return this.instance
+  }
+
   private readonly GOOGLEPAY_SCRIPT_URL = 'https://pay.google.com/gp/p/js/pay.js';
 
-  private paymentsClientPromise: Promise<TGooglepayMakePaymentsClientResult> | null = null;
+  private paymentsClientPromise?: Promise<TGooglepayMakePaymentsClientResult>
 
-  /**
-   * @param scriptsLoader Scripts loader to be used to load google pay script.
-   * @param window `Window` object containing dynamic global vars (you need this in test environment only). Ex: `window`, `jsdom.window`. Default: `window`.
-   */
-  public constructor(
-    private readonly scriptsLoader: IWebScriptsLoader,
-    private readonly window: Window & typeof globalThis = window,
-  ) {}
+  private readonly scriptsLoader
+
+  private readonly window
+
+  private constructor(
+    {scriptsLoader, window}: IGooglepayPaymentsClientFactoryGetInstanceOptions
+  ) {
+    this.scriptsLoader = scriptsLoader
+    this.window = window
+  }
 
   public async makePaymentsClient(
     options: IGooglepayMakePaymentsClientOptions,
