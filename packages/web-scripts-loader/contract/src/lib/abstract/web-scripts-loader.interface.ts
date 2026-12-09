@@ -1,3 +1,3 @@
 export interface IWebScriptsLoader {
-  loadScript(url: string): Promise<boolean>;
+  loadScript(src: string): Promise<boolean>;
 }

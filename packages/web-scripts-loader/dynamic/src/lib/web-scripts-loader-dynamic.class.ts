@@ -15,21 +15,21 @@ export class WebScriptsLoaderDynamic implements IWebScriptsLoader {
 
   private readonly scriptPromises = new Map<string, Promise<boolean>>()
 
-  public async loadScript(url: string): Promise<boolean> {
-    let scriptPromise = this.scriptPromises.get(url)
+  public async loadScript(src: string): Promise<boolean> {
+    let scriptPromise = this.scriptPromises.get(src)
 
     if (!scriptPromise) {
-      scriptPromise = this.loadNewScript(url)
-      this.scriptPromises.set(url, scriptPromise)
+      scriptPromise = this.loadNewScript(src)
+      this.scriptPromises.set(src, scriptPromise)
     }
 
     return scriptPromise
   }
 
-  private loadNewScript(url: string): Promise<boolean> {
+  private loadNewScript(src: string): Promise<boolean> {
     return new Promise<boolean>((resolve) => {
       const script = document.createElement('script');
-      script.src = url;
+      script.src = src;
       script.async = true;
       script.onload = () => resolve(true);
       script.onerror = () => resolve(false);

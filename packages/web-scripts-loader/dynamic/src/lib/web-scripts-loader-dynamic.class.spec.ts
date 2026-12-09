@@ -29,7 +29,7 @@ describe('WebScriptsLoaderDynamic', () => {
       }
     });
 
-    it('creates only 1 script tag when called with the same url', async () => {
+    it('creates only 1 script tag when called with the same src', async () => {
       const loader = createLoaderInstance();
       const src = '/create-one-script-tag.js';
       const selector = `script[src="${src}"]`;
@@ -42,7 +42,7 @@ describe('WebScriptsLoaderDynamic', () => {
       expect(findScripts()).toHaveLength(1);
     });
 
-    it('returns the same promise when called with the same url', async () => {
+    it('returns the same promise when called with the same src', async () => {
       const loader = createLoaderInstance();
       const src = '/return-same-promise.js';
 

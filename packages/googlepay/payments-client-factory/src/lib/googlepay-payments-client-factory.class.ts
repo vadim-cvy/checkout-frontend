@@ -15,7 +15,7 @@ export class GooglepayPaymentsClientFactory implements IGooglepayPaymentsClientF
     return this.instance
   }
 
-  private readonly GOOGLEPAY_SCRIPT_URL = 'https://pay.google.com/gp/p/js/pay.js';
+  private readonly GOOGLEPAY_SCRIPT_SRC = 'https://pay.google.com/gp/p/js/pay.js';
 
   private paymentsClientPromise?: Promise<TGooglepayMakePaymentsClientResult>
 
@@ -52,7 +52,7 @@ export class GooglepayPaymentsClientFactory implements IGooglepayPaymentsClientF
   }
 
   private loadGooglepayScript(): Promise<boolean> {
-    return this.scriptsLoader.loadScript(this.GOOGLEPAY_SCRIPT_URL);
+    return this.scriptsLoader.loadScript(this.GOOGLEPAY_SCRIPT_SRC);
   }
 
   private createPaymentsClientInstance(
