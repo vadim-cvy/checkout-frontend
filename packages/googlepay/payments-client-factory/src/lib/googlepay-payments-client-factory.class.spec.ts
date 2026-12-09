@@ -1,3 +1,4 @@
+import { IGooglepayPaymentsClientFactoryGetInstanceOptions } from './abstract/googlepay-payments-client-factory-get-instance-options.interface';
 import {GooglepayPaymentsClientFactory} from './googlepay-payments-client-factory.class';
 import {WebScriptsResolverDynamic} from 'web-scripts-resolver-dynamic';
 
@@ -7,11 +8,13 @@ describe('GooglepayReadinessChecker', () => {
       // @ts-expect-error private constructor is accessed intentionally
       const scriptsResolver = new WebScriptsResolverDynamic();
 
-      // @ts-expect-error private constructor is accessed intentionally
-      const factory = new GooglepayPaymentsClientFactory(
+      const factoryOptions: IGooglepayPaymentsClientFactoryGetInstanceOptions = {
         scriptsResolver,
-        jsdom.window,
-      );
+        window: jsdom.window,
+      }
+
+      // @ts-expect-error private constructor is accessed intentionally
+      const factory = new GooglepayPaymentsClientFactory(factoryOptions);
 
       const result = await factory.makePaymentsClient({
         environment: 'TEST',
