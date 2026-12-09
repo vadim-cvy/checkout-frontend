@@ -28,6 +28,9 @@
       ],
       "googlepay-payments-client-factory": [
         "./packages/googlepay/payments-client-factory/src/index.ts"
+      ],
+      "googlepay-api-request-base-params-contract": [
+        "./packages/googlepay/api-request-base-params-contract/src/index.ts"
       ]
     }
   }
