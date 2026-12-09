@@ -4,6 +4,7 @@ import {WebScriptsLoaderDynamic} from 'web-scripts-loader-dynamic';
 describe('GooglepayReadinessChecker', () => {
   describe('makePaymentsClient', () => {
     it('should return a payments client instance when the script is loaded successfully', async () => {
+      // @ts-expect-error private constructor is accessed intentionally
       const scriptsLoader = new WebScriptsLoaderDynamic();
 
       // @ts-expect-error private constructor is accessed intentionally
