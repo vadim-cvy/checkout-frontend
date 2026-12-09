@@ -1,7 +1,7 @@
-import { IWebScriptsLoader } from "web-scripts-loader-contract";
+import { IWebScriptsResolver } from "web-scripts-resolver-contract";
 
 export interface IGooglepayPaymentsClientFactoryGetInstanceOptions {
-  scriptsLoader: IWebScriptsLoader
+  scriptsResolver: IWebScriptsResolver
 
   /**
    * `Window` object containing dynamic global vars.

@@ -1,9 +1,9 @@
-import { IWebScriptsLoader } from 'web-scripts-loader-contract'
+import { IWebScriptsResolver } from 'web-scripts-resolver-contract'
 
-export class WebScriptsLoaderDynamic implements IWebScriptsLoader {
-  private static instance?: WebScriptsLoaderDynamic
+export class WebScriptsResolverDynamic implements IWebScriptsResolver {
+  private static instance?: WebScriptsResolverDynamic
 
-  public static getInstance(): WebScriptsLoaderDynamic {
+  public static getInstance(): WebScriptsResolverDynamic {
     if (!this.instance) {
       this.instance = new this()
     }
@@ -15,18 +15,18 @@ export class WebScriptsLoaderDynamic implements IWebScriptsLoader {
 
   private readonly scriptPromises = new Map<string, Promise<boolean>>()
 
-  public async loadScript(src: string): Promise<boolean> {
+  public async resolveScript(src: string): Promise<boolean> {
     let scriptPromise = this.scriptPromises.get(src)
 
     if (!scriptPromise) {
-      scriptPromise = this.loadNewScript(src)
+      scriptPromise = this.loadScript(src)
       this.scriptPromises.set(src, scriptPromise)
     }
 
     return scriptPromise
   }
 
-  private loadNewScript(src: string): Promise<boolean> {
+  private loadScript(src: string): Promise<boolean> {
     return new Promise<boolean>((resolve) => {
       const script = document.createElement('script');
       script.src = src;

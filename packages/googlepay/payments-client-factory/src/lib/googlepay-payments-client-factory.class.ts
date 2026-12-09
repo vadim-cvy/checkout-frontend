@@ -19,14 +19,14 @@ export class GooglepayPaymentsClientFactory implements IGooglepayPaymentsClientF
 
   private paymentsClientPromise?: Promise<TGooglepayMakePaymentsClientResult>
 
-  private readonly scriptsLoader
+  private readonly scriptsResolver
 
   private readonly window
 
   private constructor(
-    {scriptsLoader, window}: IGooglepayPaymentsClientFactoryGetInstanceOptions
+    {scriptsResolver, window}: IGooglepayPaymentsClientFactoryGetInstanceOptions
   ) {
-    this.scriptsLoader = scriptsLoader
+    this.scriptsResolver = scriptsResolver
     this.window = window
   }
 
@@ -52,7 +52,7 @@ export class GooglepayPaymentsClientFactory implements IGooglepayPaymentsClientF
   }
 
   private loadGooglepayScript(): Promise<boolean> {
-    return this.scriptsLoader.loadScript(this.GOOGLEPAY_SCRIPT_SRC);
+    return this.scriptsResolver.resolveScript(this.GOOGLEPAY_SCRIPT_SRC);
   }
 
   private createPaymentsClientInstance(

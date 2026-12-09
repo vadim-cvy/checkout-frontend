@@ -13,14 +13,14 @@
     "noPropertyAccessFromIndexSignature": true,
     "noUncheckedSideEffectImports": true,
     "paths": {
-      "web-scripts-loader-contract": [
-        "./packages/web-scripts-loader/contract/src/index.ts"
+      "web-scripts-resolver-contract": [
+        "./packages/web-scripts-resolver/contract/src/index.ts"
       ],
-      "web-scripts-loader-dynamic": [
-        "./packages/web-scripts-loader/dynamic/src/index.ts"
+      "web-scripts-resolver-dynamic": [
+        "./packages/web-scripts-resolver/dynamic/src/index.ts"
       ],
-      "web-scripts-loader-mocks": [
-        "./packages/web-scripts-loader/mocks/src/index.ts"
+      "web-scripts-resolver-mocks": [
+        "./packages/web-scripts-resolver/mocks/src/index.ts"
       ],
       "googlepay-payments-client-contract": [
         "./packages/googlepay/payments-client-contract/src/index.ts"

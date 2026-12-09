@@ -1,23 +1,23 @@
 import { describe, expect, it } from 'vitest';
-import { WebScriptsLoaderDynamic } from './web-scripts-loader-dynamic.class';
+import { WebScriptsResolverDynamic } from './web-scripts-resolver-dynamic.class';
 
-const createLoaderInstance = () =>
+const createResolverInstance = () =>
   // @ts-expect-error private constructor is accessed intentionally
-  new WebScriptsLoaderDynamic()
+  new WebScriptsResolverDynamic()
 
-describe('WebScriptsLoaderDynamic', () => {
-  describe('loadScript', () => {
+describe('WebScriptsResolverDynamic', () => {
+  describe('resolveScript', () => {
     it.each([
       { event: 'load', expected: true },
       { event: 'error', expected: false },
     ])('returns $expected on $event', async ({ event, expected }) => {
-      const loader = createLoaderInstance();
+      const resolver = createResolverInstance();
       const src = '/test-script.js';
-      const result = loader.loadScript(src);
+      const result = resolver.resolveScript(src);
 
       const script = document.head.querySelector(`script[src="${src}"]`);
       if (!(script instanceof HTMLScriptElement)) {
-        throw new Error('Expected loadScript to append a script to document.head');
+        throw new Error('Expected resolveScript to append a script to document.head');
       }
 
       try {
@@ -30,24 +30,24 @@ describe('WebScriptsLoaderDynamic', () => {
     });
 
     it('creates only 1 script tag when called with the same src', async () => {
-      const loader = createLoaderInstance();
+      const resolver = createResolverInstance();
       const src = '/create-one-script-tag.js';
       const selector = `script[src="${src}"]`;
       const findScripts = () => document.head.querySelectorAll<HTMLScriptElement>(selector);
 
       for (let i = 0; i <= 1; i++) {
-        loader.loadScript(src)
+        resolver.resolveScript(src)
       }
 
       expect(findScripts()).toHaveLength(1);
     });
 
     it('returns the same promise when called with the same src', async () => {
-      const loader = createLoaderInstance();
+      const resolver = createResolverInstance();
       const src = '/return-same-promise.js';
 
-      const first = loader.loadScript(src)
-      const second = loader.loadScript(src)
+      const first = resolver.resolveScript(src)
+      const second = resolver.resolveScript(src)
 
       expect(first).toStrictEqual(second)
     });

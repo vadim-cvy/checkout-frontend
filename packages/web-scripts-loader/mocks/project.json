@@ -1,9 +1,0 @@
-{
-  "name": "web-scripts-loader-mocks",
-  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
-  "sourceRoot": "packages/web-scripts-loader/mocks/src",
-  "projectType": "library",
-  "tags": [],
-  "// targets": "to see all targets run: nx show project web-scripts-loader-mocks --web",
-  "targets": {}
-}

@@ -1,15 +1,15 @@
 import {GooglepayPaymentsClientFactory} from './googlepay-payments-client-factory.class';
-import {WebScriptsLoaderDynamic} from 'web-scripts-loader-dynamic';
+import {WebScriptsResolverDynamic} from 'web-scripts-resolver-dynamic';
 
 describe('GooglepayReadinessChecker', () => {
   describe('makePaymentsClient', () => {
     it('should return a payments client instance when the script is loaded successfully', async () => {
       // @ts-expect-error private constructor is accessed intentionally
-      const scriptsLoader = new WebScriptsLoaderDynamic();
+      const scriptsResolver = new WebScriptsResolverDynamic();
 
       // @ts-expect-error private constructor is accessed intentionally
       const factory = new GooglepayPaymentsClientFactory(
-        scriptsLoader,
+        scriptsResolver,
         jsdom.window,
       );
 
