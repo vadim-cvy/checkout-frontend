@@ -14,7 +14,7 @@ export class GooglepayReadinessChecker implements IGooglepayReadinessChecker {
   }
 
   private sendIsReadyToPayRequest() {
-    const params = this.apiRequestParamsBuilder.build({})
+    const params = this.apiRequestParamsBuilder.buildParams({})
     return this.paymentsClient.isReadyToPay(params)
   }
 }

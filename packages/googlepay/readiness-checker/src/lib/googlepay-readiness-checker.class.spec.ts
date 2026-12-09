@@ -16,7 +16,7 @@ describe('GooglepayReadinessChecker', () => {
       }
 
       const apiRequestParamsBuilderMock: IGooglepayApiRequestParamsBuilder = {
-        build: <T extends {}>(params: T) => ({
+        buildParams: <T extends {}>(params: T) => ({
           ...params,
           apiVersion: 0,
           apiVersionMinor: 0,

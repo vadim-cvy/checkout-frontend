@@ -11,7 +11,7 @@ describe('GooglepayApiRequestParamsBuilderDynamic', () => {
 
       const builder = new GooglepayApiRequestParamsBuilderDynamic(params)
 
-      const builtParams = builder.build({})
+      const builtParams = builder.buildParams({})
 
       expect(builtParams).toEqual(params)
     })

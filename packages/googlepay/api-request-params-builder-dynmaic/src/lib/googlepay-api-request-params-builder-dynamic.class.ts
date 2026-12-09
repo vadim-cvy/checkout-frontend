@@ -6,7 +6,7 @@ export class GooglepayApiRequestParamsBuilderDynamic implements IGooglepayApiReq
     private readonly baseParams: IGooglepayApiRequestBaseParams
   ) {}
 
-  public build<T extends {}>(params: T): T & IGooglepayApiRequestBaseParams {
+  public buildParams<T extends {}>(params: T): T & IGooglepayApiRequestBaseParams {
     return { ...params, ...this.baseParams }
   }
 }
