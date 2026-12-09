@@ -1,0 +1,9 @@
+{
+  "name": "web-scripts-loader-dynamic",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "packages/web-scripts-loader/dynamic/src",
+  "projectType": "library",
+  "tags": [],
+  "// targets": "to see all targets run: nx show project web-scripts-loader-dynamic --web",
+  "targets": {}
+}

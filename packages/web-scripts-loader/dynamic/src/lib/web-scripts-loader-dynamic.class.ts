@@ -1,6 +1,6 @@
-import { IWebScriptsLoader } from 'web-scripts-loader'
+import { IWebScriptsLoader } from 'web-scripts-loader-contract'
 
-export class WebScriptsLoaderImpl implements IWebScriptsLoader {
+export class WebScriptsLoaderDynamic implements IWebScriptsLoader {
   public async loadScript(url: string): Promise<boolean> {
     return new Promise((resolve) => {
       const script = document.createElement('script');

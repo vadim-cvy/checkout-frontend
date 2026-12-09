@@ -1,13 +1,13 @@
 import { describe, expect, it } from 'vitest';
-import { WebScriptsLoaderImpl } from './web-scripts-loader-impl.class';
+import { WebScriptsLoaderDynamic } from './web-scripts-loader-dynamic.class';
 
-describe('WebScriptsLoaderImpl', () => {
+describe('WebScriptsLoaderDynamic', () => {
   describe('loadScript', () => {
     it.each([
       { event: 'load', expected: true },
       { event: 'error', expected: false },
     ])('returns $expected on $event', async ({ event, expected }) => {
-      const loader = new WebScriptsLoaderImpl();
+      const loader = new WebScriptsLoaderDynamic();
       const src = '/test-script.js';
       const result = loader.loadScript(src);
 
