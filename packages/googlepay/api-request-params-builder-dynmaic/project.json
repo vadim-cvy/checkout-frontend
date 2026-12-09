@@ -1,0 +1,9 @@
+{
+  "name": "googlepay-api-request-params-builder-dynamic",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "packages/googlepay/api-request-params-builder-dynamic/src",
+  "projectType": "library",
+  "tags": [],
+  "// targets": "to see all targets run: nx show project googlepay-api-request-params-builder-dynamic --web",
+  "targets": {}
+}
