@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { WebScriptsResolverDynamic } from './web-scripts-resolver-dynamic.class';
 
-const createResolverInstance = () =>
+const createResolverInstance = (): WebScriptsResolverDynamic =>
   // @ts-expect-error private constructor is accessed intentionally
   new WebScriptsResolverDynamic()
 
