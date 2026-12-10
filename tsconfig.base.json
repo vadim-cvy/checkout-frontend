@@ -45,6 +45,9 @@
       ],
       "googlepay-readiness-checker": [
         "./packages/googlepay/readiness-checker/src/index.ts"
+      ],
+      "googlepay-payments-client-factory-config-contract": [
+        "./packages/googlepay/payments-client-factory-config-contract/src/index.ts"
       ]
     }
   }
