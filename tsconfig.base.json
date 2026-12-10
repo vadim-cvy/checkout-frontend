@@ -40,12 +40,6 @@
       "googlepay-api-request-params-builder-dynamic": [
         "./packages/googlepay/api-request-params-builder-dynamic/src/index.ts"
       ],
-      "googlepay-readiness-checker-contract": [
-        "./packages/googlepay/readiness-checker-contract/src/index.ts"
-      ],
-      "googlepay-readiness-checker": [
-        "./packages/googlepay/readiness-checker/src/index.ts"
-      ],
       "googlepay-payments-client-factory-config-contract": [
         "./packages/googlepay/payments-client-factory-config-contract/src/index.ts"
       ],
