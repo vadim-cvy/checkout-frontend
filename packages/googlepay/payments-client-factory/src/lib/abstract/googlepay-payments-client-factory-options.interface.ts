@@ -1,6 +1,8 @@
 import { IWebScriptsResolver } from "web-scripts-resolver-contract";
+import { IGooglepayPaymentsClientFactoryConfig } from 'googlepay-payments-client-factory-config-contract'
 
-export interface IGooglepayPaymentsClientFactoryGetInstanceOptions {
+export interface IGooglepayPaymentsClientFactoryOptions {
+  config: IGooglepayPaymentsClientFactoryConfig
   scriptsResolver: IWebScriptsResolver
 
   /**

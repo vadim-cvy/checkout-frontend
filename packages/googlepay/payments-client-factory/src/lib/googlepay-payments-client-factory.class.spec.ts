@@ -1,34 +1,76 @@
-import { IGooglepayPaymentsClientFactoryGetInstanceOptions } from './abstract/googlepay-payments-client-factory-get-instance-options.interface';
+import { IGooglepayPaymentsClientFactoryConfig } from 'googlepay-payments-client-factory-config-contract';
 import {GooglepayPaymentsClientFactory} from './googlepay-payments-client-factory.class';
-import {WebScriptsResolverDynamic} from 'web-scripts-resolver-dynamic';
+import { IWebScriptsResolver } from 'web-scripts-resolver-contract';
+import { IGooglepayPaymentsClientFactoryOptions } from './abstract/googlepay-payments-client-factory-options.interface';
+import { IGooglepayMakePaymentsClientOptions } from 'googlepay-payments-client-factory-contract';
 
-describe('GooglepayReadinessChecker', () => {
+const configMock: IGooglepayPaymentsClientFactoryConfig = {
+  googlepayScriptSrc: '/googlepay-payments-client-factory-test.js'
+}
+
+const scriptsSuccessResolverMock: IWebScriptsResolver = {
+  resolveScript: () => Promise.resolve(true)
+}
+
+const scriptsFailResolverMock: IWebScriptsResolver = {
+  resolveScript: () => Promise.resolve(false)
+}
+
+const paymentsClientOptionsMock: IGooglepayMakePaymentsClientOptions = {
+  environment: 'TEST',
+  paymentDataCallbacks: {
+    onPaymentAuthorized: () => Promise.reject()
+  }
+}
+
+const createFactory = (scriptsResolverMock: IWebScriptsResolver): GooglepayPaymentsClientFactory => {
+  const options: IGooglepayPaymentsClientFactoryOptions = {
+    config: configMock,
+    scriptsResolver: scriptsResolverMock,
+    window: jsdom.window,
+  }
+
+  // @ts-expect-error private constructor is accessed intentionally
+  return new GooglepayPaymentsClientFactory(options);
+}
+
+const patchWindowWithGooglepayGlobalVar = () => jsdom.window.google = {
+  payments: {
+    api: {
+      PaymentsClient: class {}
+    }
+  }
+}
+
+const removeGooglepayGlobalVarFromWindow = () => delete jsdom.window.google
+
+describe('GooglepayPaymentsClientFactory', () => {
   describe('makePaymentsClient', () => {
-    it('should return a payments client instance when the script is loaded successfully', async () => {
-      // @ts-expect-error private constructor is accessed intentionally
-      const scriptsResolver = new WebScriptsResolverDynamic();
+    beforeEach(() => patchWindowWithGooglepayGlobalVar());
+    afterEach(() => removeGooglepayGlobalVarFromWindow());
 
-      const factoryOptions: IGooglepayPaymentsClientFactoryGetInstanceOptions = {
-        scriptsResolver,
-        window: jsdom.window,
+    it('should load script specified in config', async () => {
+      const scriptsResolver = {
+        ...scriptsSuccessResolverMock,
+        resolveScript: vi.fn(scriptsSuccessResolverMock.resolveScript),
       }
 
-      // @ts-expect-error private constructor is accessed intentionally
-      const factory = new GooglepayPaymentsClientFactory(factoryOptions);
+      const factory = createFactory(scriptsResolver)
+      await factory.makePaymentsClient(paymentsClientOptionsMock);
 
-      const result = await factory.makePaymentsClient({
-        environment: 'TEST',
-        paymentDataCallbacks: {
-          onPaymentAuthorized: () => Promise.resolve()
-        }
-      });
+      expect(scriptsResolver.resolveScript).toHaveBeenCalledWith(configMock.googlepayScriptSrc);
+    })
 
-      if (!result.isSuccess) {
-        expect(result.isSuccess).toBe(true);
-        return;
-      }
+    it('should return success when the googlepay script is loaded', async () => {
+      const factory = createFactory(scriptsSuccessResolverMock)
+      const result = await factory.makePaymentsClient(paymentsClientOptionsMock);
+      expect(result.isSuccess).toBe(true);
+    });
 
-      expect(result.paymentsClient).toBeDefined();
+    it('should return error when the googlepay script is failed to load', async () => {
+      const factory = createFactory(scriptsFailResolverMock)
+      const result = await factory.makePaymentsClient(paymentsClientOptionsMock);
+      expect(result.isSuccess).toBe(false);
     });
   });
 });

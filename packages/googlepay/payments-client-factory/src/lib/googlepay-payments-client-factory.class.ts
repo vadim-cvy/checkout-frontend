@@ -1,12 +1,12 @@
 import { IGooglepayMakePaymentsClientOptions, IGooglepayPaymentsClientFactory, TGooglepayMakePaymentsClientResult } from "googlepay-payments-client-factory-contract";
 import { TGooglepayPaymentsClient } from 'googlepay-payments-client-contract';
-import { IGooglepayPaymentsClientFactoryGetInstanceOptions } from "./abstract/googlepay-payments-client-factory-get-instance-options.interface";
+import { IGooglepayPaymentsClientFactoryOptions } from "./abstract/googlepay-payments-client-factory-options.interface";
 
 export class GooglepayPaymentsClientFactory implements IGooglepayPaymentsClientFactory {
   private static instance?: GooglepayPaymentsClientFactory
 
   public static getInstance(
-    options: IGooglepayPaymentsClientFactoryGetInstanceOptions
+    options: IGooglepayPaymentsClientFactoryOptions
   ): GooglepayPaymentsClientFactory {
     if (!this.instance) {
       this.instance = new this(options)
@@ -15,17 +15,18 @@ export class GooglepayPaymentsClientFactory implements IGooglepayPaymentsClientF
     return this.instance
   }
 
-  private readonly GOOGLEPAY_SCRIPT_SRC = 'https://pay.google.com/gp/p/js/pay.js';
-
   private paymentsClientPromise?: Promise<TGooglepayMakePaymentsClientResult>
+
+  private readonly config
 
   private readonly scriptsResolver
 
   private readonly window
 
   private constructor(
-    {scriptsResolver, window}: IGooglepayPaymentsClientFactoryGetInstanceOptions
+    {scriptsResolver, window, config}: IGooglepayPaymentsClientFactoryOptions
   ) {
+    this.config = config
     this.scriptsResolver = scriptsResolver
     this.window = window
   }
@@ -52,7 +53,7 @@ export class GooglepayPaymentsClientFactory implements IGooglepayPaymentsClientF
   }
 
   private loadGooglepayScript(): Promise<boolean> {
-    return this.scriptsResolver.resolveScript(this.GOOGLEPAY_SCRIPT_SRC);
+    return this.scriptsResolver.resolveScript(this.config.googlepayScriptSrc);
   }
 
   private createPaymentsClientInstance(
