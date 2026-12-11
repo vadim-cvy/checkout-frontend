@@ -13,6 +13,9 @@
     "noPropertyAccessFromIndexSignature": true,
     "noUncheckedSideEffectImports": true,
     "paths": {
+      "googlepay-core-script-validator-contract": [
+        "./packages/googlepay/core-script-validator-contract/src/index.ts"
+      ],
       "googlepay-api-request-base-params-contract": [
         "./packages/googlepay/api-request-base-params-contract/src/index.ts"
       ],
