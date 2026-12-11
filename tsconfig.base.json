@@ -27,6 +27,9 @@
       ],
       "googlepay-payments-client": [
         "./packages/googlepay/payments-client/src/index.ts"
+      ],
+      "googlepay-payments-client-factory-contract": [
+        "./packages/googlepay/payments-client-factory-contract/src/index.ts"
       ]
     }
   }
