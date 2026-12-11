@@ -1,1 +1,0 @@
-export * from './lib/googlepay-payments-client-factory.class'

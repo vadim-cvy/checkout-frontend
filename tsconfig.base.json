@@ -13,39 +13,12 @@
     "noPropertyAccessFromIndexSignature": true,
     "noUncheckedSideEffectImports": true,
     "paths": {
-      "web-scripts-resolver-contract": [
-        "./packages/web-scripts-resolver/contract/src/index.ts"
-      ],
-      "web-scripts-resolver-dynamic": [
-        "./packages/web-scripts-resolver/dynamic/src/index.ts"
-      ],
-      "web-scripts-resolver-mocks": [
-        "./packages/web-scripts-resolver/mocks/src/index.ts"
+      "googlepay-api-request-base-params-contract": [
+        "./packages/googlepay/api-request-base-params-contract/src/index.ts"
       ],
       "googlepay-payments-client-contract": [
         "./packages/googlepay/payments-client-contract/src/index.ts"
       ],
-      "googlepay-payments-client-factory-contract": [
-        "./packages/googlepay/payments-client-factory-contract/src/index.ts"
-      ],
-      "googlepay-payments-client-factory": [
-        "./packages/googlepay/payments-client-factory/src/index.ts"
-      ],
-      "googlepay-api-request-base-params-contract": [
-        "./packages/googlepay/api-request-base-params-contract/src/index.ts"
-      ],
-      "googlepay-api-request-params-builder-contract": [
-        "./packages/googlepay/api-request-params-builder-contract/src/index.ts"
-      ],
-      "googlepay-api-request-params-builder-dynamic": [
-        "./packages/googlepay/api-request-params-builder-dynamic/src/index.ts"
-      ],
-      "googlepay-payments-client-factory-config-contract": [
-        "./packages/googlepay/payments-client-factory-config-contract/src/index.ts"
-      ],
-      "googlepay-payments-client-factory-config": [
-        "./packages/googlepay/payments-client-factory-config/src/index.ts"
-      ]
     }
   }
 }
