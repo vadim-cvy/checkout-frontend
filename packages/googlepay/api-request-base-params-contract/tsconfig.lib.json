@@ -1,7 +1,4 @@
 {
   "extends": "./tsconfig.json",
-  "compilerOptions": {
-    "types": ["googlepay"]
-  },
   "include": ["src/**/*.ts"]
 }
