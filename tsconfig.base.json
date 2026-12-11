@@ -16,6 +16,9 @@
       "googlepay-core-script-validator-contract": [
         "./packages/googlepay/core-script-validator-contract/src/index.ts"
       ],
+      "googlepay-core-script-validator": [
+        "./packages/googlepay/core-script-validator/src/index.ts"
+      ],
       "googlepay-api-request-base-params-contract": [
         "./packages/googlepay/api-request-base-params-contract/src/index.ts"
       ],
