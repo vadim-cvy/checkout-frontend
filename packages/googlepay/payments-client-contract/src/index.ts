@@ -1,1 +1,1 @@
-export * from './lib/abstract/googlepay-payments-client.type';
+export * from './lib/abstract/googlepay-payments-client.interface';
