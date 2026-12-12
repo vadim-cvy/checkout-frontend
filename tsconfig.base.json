@@ -36,6 +36,9 @@
       ],
       "paypal-sdk-core-script-loader-contract": [
         "./packages/paypal/sdk-core-script-loader-contract/src/index.ts"
+      ],
+      "paypal-sdk-core-script-loader": [
+        "./packages/paypal/sdk-core-script-loader/src/index.ts"
       ]
     }
   }
