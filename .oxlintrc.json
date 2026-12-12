@@ -14,9 +14,30 @@
             "sourceTag": "*",
             "onlyDependOnLibsWithTags": ["*"]
           },
+          {
+            "sourceTag": "composition",
+            "onlyDependOnLibsWithTags": [
+              "composition",
+              "impl:factory",
+              "impl:base",
+              "contract"
+            ]
+          },
+          {
+            "sourceTag": "impl:factory",
+            "onlyDependOnLibsWithTags": ["impl:base", "contract"]
+          },
+          {
+            "sourceTag": "impl:base",
+            "onlyDependOnLibsWithTags": ["contract"]
+          },
+          {
+            "sourceTag": "contract",
+            "onlyDependOnLibsWithTags": ["contract"]
+          },
           // {
           //   "sourceTag": "YOUR TAG OF LIB THAT DEPENDS ON PAYPAL",
-          //   "onlyDependOnLibsWithTags": ["paypal", "OTHER TAGS HERE"]
+          //   "onlyDependOnLibsWithTags": ["paypal:public", "OTHER TAGS HERE"]
           // },
           // {
           //   "sourceTag": "YOUR TAG OF LIB THAT DEPENDS ON GOOGLEPAY",
