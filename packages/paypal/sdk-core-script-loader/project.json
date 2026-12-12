@@ -3,7 +3,7 @@
   "$schema": "../../../node_modules/nx/schemas/project-schema.json",
   "sourceRoot": "packages/paypal/sdk-core-script-loader/src",
   "projectType": "library",
-  "tags": ["paypal", "impl"],
+  "tags": ["paypal", "impl:base"],
   "// targets": "to see all targets run: nx show project paypal-sdk-core-script-loader --web",
   "targets": {}
 }
