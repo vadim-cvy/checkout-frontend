@@ -1,0 +1,9 @@
+{
+  "name": "paypal-client-factory",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "packages/paypal/client-factory/src",
+  "projectType": "library",
+  "tags": ["paypal", "impl"],
+  "// targets": "to see all targets run: nx show project paypal-client-factory --web",
+  "targets": {}
+}

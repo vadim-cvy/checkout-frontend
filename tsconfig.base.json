@@ -42,6 +42,9 @@
       ],
       "paypal-client-factory-contract": [
         "./packages/paypal/client-factory-contract/src/index.ts"
+      ],
+      "paypal-client-factory": [
+        "./packages/paypal/client-factory/src/index.ts"
       ]
     }
   }
