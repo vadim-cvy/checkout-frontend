@@ -37,7 +37,7 @@
           },
           // {
           //   "sourceTag": "YOUR TAG OF LIB THAT DEPENDS ON PAYPAL",
-          //   "onlyDependOnLibsWithTags": ["paypal:public", "OTHER TAGS HERE"]
+          //   "onlyDependOnLibsWithTags": ["paypal", "OTHER TAGS HERE"]
           // },
           // {
           //   "sourceTag": "YOUR TAG OF LIB THAT DEPENDS ON GOOGLEPAY",
