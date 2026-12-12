@@ -15,9 +15,17 @@
             "onlyDependOnLibsWithTags": ["*"]
           },
           // {
+          //   "sourceTag": "YOUR TAG OF LIB THAT DEPENDS ON PAYPAL",
+          //   "onlyDependOnLibsWithTags": ["paypal", "OTHER TAGS HERE"]
+          // },
+          // {
           //   "sourceTag": "YOUR TAG OF LIB THAT DEPENDS ON GOOGLEPAY",
           //   "onlyDependOnLibsWithTags": ["googlepay:public", "OTHER TAGS HERE"]
           // },
+          {
+            "sourceTag": "paypal",
+            "onlyDependOnLibsWithTags": ["paypal"]
+          },
           {
             "sourceTag": "googlepay",
             "onlyDependOnLibsWithTags": ["googlepay"]
