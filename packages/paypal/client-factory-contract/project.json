@@ -3,7 +3,7 @@
   "$schema": "../../../node_modules/nx/schemas/project-schema.json",
   "sourceRoot": "packages/paypal/client-factory-contract/src",
   "projectType": "library",
-  "tags": ["paypal", "contract"],
+  "tags": ["paypal", "paypal:public", "contract"],
   "// targets": "to see all targets run: nx show project paypal-client-factory-contract --web",
   "targets": {}
 }
