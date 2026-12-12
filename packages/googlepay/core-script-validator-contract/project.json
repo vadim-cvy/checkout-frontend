@@ -3,7 +3,7 @@
   "$schema": "../../../node_modules/nx/schemas/project-schema.json",
   "sourceRoot": "packages/googlepay/core-script-validator-contract/src",
   "projectType": "library",
-  "tags": ["googlepay"],
+  "tags": ["googlepay", "googlepay:public", "contract"],
   "// targets": "to see all targets run: nx show project googlepay-core-script-validator-contract --web",
   "targets": {}
 }

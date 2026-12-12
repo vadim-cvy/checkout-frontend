@@ -3,7 +3,7 @@
   "$schema": "../../../node_modules/nx/schemas/project-schema.json",
   "sourceRoot": "packages/googlepay/api-request-base-params-contract/src",
   "projectType": "library",
-  "tags": ["googlepay", "contract"],
+  "tags": ["googlepay", "googlepay:public", "contract"],
   "// targets": "to see all targets run: nx show project googlepay-api-request-base-params-contract --web",
   "targets": {}
 }
