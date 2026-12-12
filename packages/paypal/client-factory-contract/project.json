@@ -1,0 +1,9 @@
+{
+  "name": "paypal-client-factory-contract",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "packages/paypal/client-factory-contract/src",
+  "projectType": "library",
+  "tags": ["paypal", "contract"],
+  "// targets": "to see all targets run: nx show project paypal-client-factory-contract --web",
+  "targets": {}
+}
