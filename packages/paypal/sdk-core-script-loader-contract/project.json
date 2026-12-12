@@ -1,0 +1,9 @@
+{
+  "name": "paypal-sdk-core-script-loader-contract",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "packages/paypal/sdk-core-script-loader-contract/src",
+  "projectType": "library",
+  "tags": ["paypal", "contract"],
+  "// targets": "to see all targets run: nx show project paypal-sdk-core-script-loader-contract --web",
+  "targets": {}
+}

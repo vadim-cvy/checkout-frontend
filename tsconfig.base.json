@@ -33,6 +33,9 @@
       ],
       "googlepay-payments-client-factory": [
         "./packages/googlepay/payments-client-factory/src/index.ts"
+      ],
+      "paypal-sdk-core-script-loader-contract": [
+        "./packages/paypal/sdk-core-script-loader-contract/src/index.ts"
       ]
     }
   }
