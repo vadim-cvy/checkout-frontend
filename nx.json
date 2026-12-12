@@ -8,12 +8,33 @@
         "typecheck": {
           "targetName": "typecheck"
         },
+        "build": false
+      }
+    },
+    {
+      "plugin": "@nx/js/typescript",
+      "include": ["// add your buildable libs here"],
+      "options": {
         "build": {
           "targetName": "build",
           "configName": "tsconfig.lib.json",
           "buildDepsName": "build-deps",
           "watchDepsName": "watch-deps"
         }
+      }
+    },
+    {
+      "plugin": "@nx/oxlint",
+      "options": {
+        "targetName": "lint"
+      }
+    },
+    {
+      "plugin": "@nx/vitest",
+      "options": {
+        "testTargetName": "test",
+        "ciTargetName": "test-ci",
+        "testMode": "watch"
       }
     }
   ]

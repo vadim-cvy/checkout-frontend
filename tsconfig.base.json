@@ -1,5 +1,7 @@
 {
   "compilerOptions": {
+    "module": "esnext",
+    "importHelpers": true,
     "strict": true,
     "noUncheckedIndexedAccess": true,
     "exactOptionalPropertyTypes": true,
@@ -9,6 +11,29 @@
     "noUnusedParameters": true,
     "noFallthroughCasesInSwitch": true,
     "noPropertyAccessFromIndexSignature": true,
-    "noUncheckedSideEffectImports": true
+    "noUncheckedSideEffectImports": true,
+    "paths": {
+      "googlepay-core-script-validator-contract": [
+        "./packages/googlepay/core-script-validator-contract/src/index.ts"
+      ],
+      "googlepay-core-script-validator": [
+        "./packages/googlepay/core-script-validator/src/index.ts"
+      ],
+      "googlepay-api-request-base-params-contract": [
+        "./packages/googlepay/api-request-base-params-contract/src/index.ts"
+      ],
+      "googlepay-payments-client-contract": [
+        "./packages/googlepay/payments-client-contract/src/index.ts"
+      ],
+      "googlepay-payments-client": [
+        "./packages/googlepay/payments-client/src/index.ts"
+      ],
+      "googlepay-payments-client-factory-contract": [
+        "./packages/googlepay/payments-client-factory-contract/src/index.ts"
+      ],
+      "googlepay-payments-client-factory": [
+        "./packages/googlepay/payments-client-factory/src/index.ts"
+      ]
+    }
   }
 }

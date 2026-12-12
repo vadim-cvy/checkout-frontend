@@ -1,0 +1,1 @@
+export * from './lib/googlepay-core-script-validator.class'

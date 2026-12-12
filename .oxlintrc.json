@@ -1,0 +1,32 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["typescript", "unicorn", "oxc"],
+  "jsPlugins": ["@nx/oxlint/boundaries-plugin"],
+  "categories": {
+    "correctness": "error"
+  },
+  "rules": {
+    "@nx/enforce-module-boundaries": [
+      "error",
+      {
+        "depConstraints": [
+          {
+            "sourceTag": "*",
+            "onlyDependOnLibsWithTags": ["*"]
+          },
+          // {
+          //   "sourceTag": "YOUR TAG OF LIB THAT DEPENDS ON GOOGLEPAY",
+          //   "onlyDependOnLibsWithTags": ["googlepay:public", "OTHER TAGS HERE"]
+          // },
+          {
+            "sourceTag": "googlepay",
+            "onlyDependOnLibsWithTags": ["googlepay"]
+          }
+        ]
+      },
+    ]
+  },
+  "env": {
+    "builtin": true
+  }
+}

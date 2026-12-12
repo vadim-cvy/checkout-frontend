@@ -1,0 +1,9 @@
+{
+  "name": "googlepay-payments-client-contract",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "packages/googlepay/payments-client-contract/src",
+  "projectType": "library",
+  "tags": ["googlepay"],
+  "// targets": "to see all targets run: nx show project googlepay-payments-client-contract --web",
+  "targets": {}
+}
