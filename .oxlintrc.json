@@ -43,14 +43,6 @@
             "sourceTag": "type:contract",
             "onlyDependOnLibsWithTags": ["type:contract"]
           },
-          // {
-          //   "sourceTag": "YOUR TAG OF LIB THAT DEPENDS ON PAYPAL",
-          //   "onlyDependOnLibsWithTags": ["package:paypal:public", "OTHER TAGS HERE"]
-          // },
-          // {
-          //   "sourceTag": "YOUR TAG OF LIB THAT DEPENDS ON GOOGLEPAY",
-          //   "onlyDependOnLibsWithTags": ["package:googlepay:public", "OTHER TAGS HERE"]
-          // },
           {
             "sourceTag": "package:paypal",
             "onlyDependOnLibsWithTags": ["package:paypal"]
