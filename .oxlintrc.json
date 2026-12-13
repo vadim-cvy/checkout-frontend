@@ -15,41 +15,49 @@
             "onlyDependOnLibsWithTags": ["*"]
           },
           {
-            "sourceTag": "composition",
+            "sourceTag": "type:impl:composition",
             "onlyDependOnLibsWithTags": [
-              "composition",
-              "impl:factory",
-              "impl:base",
-              "contract"
+              "type:impl:composition",
+              "type:impl:factory",
+              "type:impl:factory-target",
+              "type:impl:general",
+              "type:contract"
             ]
           },
           {
-            "sourceTag": "impl:factory",
-            "onlyDependOnLibsWithTags": ["impl:base", "contract"]
+            "sourceTag": "type:impl:factory",
+            "onlyDependOnLibsWithTags": [
+              "type:impl:factory-target",
+              "type:contract"
+            ]
           },
           {
-            "sourceTag": "impl:base",
-            "onlyDependOnLibsWithTags": ["contract"]
+            "sourceTag": "type:impl:factory-target",
+            "onlyDependOnLibsWithTags": ["type:contract"]
           },
           {
-            "sourceTag": "contract",
-            "onlyDependOnLibsWithTags": ["contract"]
+            "sourceTag": "type:impl:general",
+            "onlyDependOnLibsWithTags": ["type:contract"]
+          },
+          {
+            "sourceTag": "type:contract",
+            "onlyDependOnLibsWithTags": ["type:contract"]
           },
           // {
           //   "sourceTag": "YOUR TAG OF LIB THAT DEPENDS ON PAYPAL",
-          //   "onlyDependOnLibsWithTags": ["paypal", "OTHER TAGS HERE"]
+          //   "onlyDependOnLibsWithTags": ["package:paypal:public", "OTHER TAGS HERE"]
           // },
           // {
           //   "sourceTag": "YOUR TAG OF LIB THAT DEPENDS ON GOOGLEPAY",
-          //   "onlyDependOnLibsWithTags": ["googlepay:public", "OTHER TAGS HERE"]
+          //   "onlyDependOnLibsWithTags": ["package:googlepay:public", "OTHER TAGS HERE"]
           // },
           {
-            "sourceTag": "paypal",
-            "onlyDependOnLibsWithTags": ["paypal"]
+            "sourceTag": "package:paypal",
+            "onlyDependOnLibsWithTags": ["package:paypal"]
           },
           {
-            "sourceTag": "googlepay",
-            "onlyDependOnLibsWithTags": ["googlepay"]
+            "sourceTag": "package:googlepay",
+            "onlyDependOnLibsWithTags": ["package:googlepay"]
           }
         ]
       },
