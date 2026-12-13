@@ -11,10 +11,6 @@
       {
         "depConstraints": [
           {
-            "sourceTag": "*",
-            "onlyDependOnLibsWithTags": ["*"]
-          },
-          {
             "sourceTag": "type:impl:composition",
             "onlyDependOnLibsWithTags": [
               "type:impl:composition",
