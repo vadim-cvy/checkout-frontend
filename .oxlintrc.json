@@ -11,6 +11,14 @@
       {
         "depConstraints": [
           {
+            "sourceTag": "package:paypal",
+            "onlyDependOnLibsWithTags": ["package:paypal"]
+          },
+          {
+            "sourceTag": "package:googlepay",
+            "onlyDependOnLibsWithTags": ["package:googlepay"]
+          },
+          {
             "sourceTag": "type:impl:composition",
             "onlyDependOnLibsWithTags": [
               "type:impl:composition",
@@ -38,14 +46,6 @@
           {
             "sourceTag": "type:contract",
             "onlyDependOnLibsWithTags": ["type:contract"]
-          },
-          {
-            "sourceTag": "package:paypal",
-            "onlyDependOnLibsWithTags": ["package:paypal"]
-          },
-          {
-            "sourceTag": "package:googlepay",
-            "onlyDependOnLibsWithTags": ["package:googlepay"]
           }
         ]
       },
