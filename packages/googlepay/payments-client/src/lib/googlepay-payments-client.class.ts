@@ -5,7 +5,7 @@ import type {
   OmitGooglepayApiRequestBaseParams,
 } from 'googlepay-api-request-base-params-contract'
 import type { IGooglepayPaymentsClient } from 'googlepay-payments-client-contract'
-import { IGooglepayPaymentsClientOptions } from './abstract/googlepay-payments-client-options.interface'
+import { IGooglepayPaymentsClientOptions } from 'googlepay-payments-client-options-contract'
 
 export class GooglepayPaymentsClient implements IGooglepayPaymentsClient {
   private readonly originalClient

@@ -4,7 +4,7 @@ import type {
   IPaypalClientFactoryCreateClientOptions,
   TPaypalClientFactoryCreateClientResult,
 } from 'paypal-client-factory-contract'
-import { IPaypalClientFactoryOptions } from './abstract/paypal-client-factory-options.interface'
+import { IPaypalClientFactoryOptions } from 'paypal-client-factory-options-contract'
 
 export class PaypalClientFactory implements IPaypalClientFactory {
   private readonly sdk

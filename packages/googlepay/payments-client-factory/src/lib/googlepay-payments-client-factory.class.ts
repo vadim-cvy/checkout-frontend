@@ -1,5 +1,5 @@
 import { GooglepayPaymentsClient } from "googlepay-payments-client"
-import type { IGooglepayPaymentsClientOptions } from "googlepay-payments-client"
+import type { IGooglepayPaymentsClientOptions } from "googlepay-payments-client-options-contract"
 import type {
   IGooglepayPaymentsClientFactory,
   TGooglepayPaymentsClientCreationResult,
