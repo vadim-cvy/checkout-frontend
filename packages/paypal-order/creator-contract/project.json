@@ -1,0 +1,9 @@
+{
+  "name": "paypal-order-creator-contract",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "packages/paypal-order/creator-contract/src",
+  "projectType": "library",
+  "tags": [],
+  "// targets": "to see all targets run: nx show project paypal-order-creator-contract --web",
+  "targets": {}
+}

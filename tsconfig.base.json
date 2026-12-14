@@ -57,6 +57,9 @@
       ],
       "three-d-secure-global-contract": [
         "./packages/three-d-secure-global/contract/src/index.ts"
+      ],
+      "paypal-order-creator-contract": [
+        "./packages/paypal-order/creator-contract/src/index.ts"
       ]
     }
   }
