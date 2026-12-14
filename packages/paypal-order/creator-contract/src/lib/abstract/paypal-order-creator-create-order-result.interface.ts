@@ -1,3 +1,3 @@
-export interface IPaypalOrderCreatorCreateOrderResult {
-  id: string
-}
+export type TPaypalOrderCreatorCreateOrderResult =
+  | { isSuccess: true, orderId: string }
+  | { isSuccess: false, message: string }
