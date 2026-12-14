@@ -1,0 +1,9 @@
+{
+  "name": "three-d-secure-global-contract",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "packages/three-d-secure-global/contract/src",
+  "projectType": "library",
+  "tags": ["package:three-d-secure-global", "type:contract"],
+  "// targets": "to see all targets run: nx show project three-d-secure-global-contract --web",
+  "targets": {}
+}

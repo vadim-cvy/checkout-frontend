@@ -54,6 +54,9 @@
       ],
       "paypal-client-factory": [
         "./packages/paypal/client-factory/src/index.ts"
+      ],
+      "three-d-secure-global-contract": [
+        "./packages/three-d-secure-global/contract/src/index.ts"
       ]
     }
   }
