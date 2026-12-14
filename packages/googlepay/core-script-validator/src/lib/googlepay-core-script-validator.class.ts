@@ -2,7 +2,7 @@ import type {
   IGooglepayCoreScriptValidator,
   TGooglepayCoreScriptValidationResult,
 } from 'googlepay-core-script-validator-contract'
-import { IGooglepayCoreScriptValidatorOptions } from './abstract/googlepay-core-script-validator-options.interface'
+import { IGooglepayCoreScriptValidatorOptions } from 'googlepay-core-script-validator-options-contract'
 
 export class GooglepayCoreScriptValidator implements IGooglepayCoreScriptValidator {
   private readonly errorMessages = {

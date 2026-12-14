@@ -11,24 +11,40 @@
       {
         "depConstraints": [
           {
-            "sourceTag": "*",
-            "onlyDependOnLibsWithTags": ["*"]
-          },
-          // {
-          //   "sourceTag": "YOUR TAG OF LIB THAT DEPENDS ON PAYPAL",
-          //   "onlyDependOnLibsWithTags": ["paypal", "OTHER TAGS HERE"]
-          // },
-          // {
-          //   "sourceTag": "YOUR TAG OF LIB THAT DEPENDS ON GOOGLEPAY",
-          //   "onlyDependOnLibsWithTags": ["googlepay:public", "OTHER TAGS HERE"]
-          // },
-          {
-            "sourceTag": "paypal",
-            "onlyDependOnLibsWithTags": ["paypal"]
+            "sourceTag": "package:paypal",
+            "onlyDependOnLibsWithTags": ["package:paypal"]
           },
           {
-            "sourceTag": "googlepay",
-            "onlyDependOnLibsWithTags": ["googlepay"]
+            "sourceTag": "package:googlepay",
+            "onlyDependOnLibsWithTags": ["package:googlepay"]
+          },
+          {
+            "sourceTag": "type:impl:composition",
+            "onlyDependOnLibsWithTags": [
+              "type:impl:composition",
+              "type:impl:factory",
+              "type:impl:general",
+              "type:contract"
+            ]
+          },
+          {
+            "sourceTag": "type:impl:factory",
+            "onlyDependOnLibsWithTags": [
+              "type:impl:factory-target",
+              "type:contract"
+            ]
+          },
+          {
+            "sourceTag": "type:impl:factory-target",
+            "onlyDependOnLibsWithTags": ["type:contract"]
+          },
+          {
+            "sourceTag": "type:impl:general",
+            "onlyDependOnLibsWithTags": ["type:contract"]
+          },
+          {
+            "sourceTag": "type:contract",
+            "onlyDependOnLibsWithTags": ["type:contract"]
           }
         ]
       },
