@@ -1,200 +1,136 @@
 # Checkout - Frontend
 
-Frontend integration of Stripe/Paypal/Braintree Checkout project.
+Frontend implementation of the Checkout project, supporting Stripe, PayPal, and Braintree.
 
 _By Vadim Cherepenichev._
 
 **Table of Contents:**
 
-1. [Features](#features)
-2. [Technologies Stack](#technologies-stack)
+- 1. [Features](#1-features)
+- 2. [Technology Stack](#2-technology-stack)
+- 3. [Glossary](#3-glossary)
+- 4. [Module Boundary Rules Guide](#4-module-boundary-rules-guide)
+  - 4.1. [Overview](#41-overview)
+  - 4.2. [Tag Your Lib With Predefined Tags](#42-tag-your-lib-with-predefined-tags)
+    - 4.2.1. [Overview](#421-overview)
+    - 4.2.2. [`package:YOUR_PACKAGE_NAME`](#422-packageyour_package_name)
+    - 4.2.3. [`type:*`](#423-type)
+  - 4.3. [Boundary Rules for a New Package](#43-boundary-rules-for-a-new-package)
 
 ## 1. Features
 
-- Agnostic to backend language and framework.
+- Independent of the backend programming language and framework.
 - Clean code architecture.
 
-## 2. Technologies Stack
+## 2. Technology Stack
 
-- TypeScript
-- Googlepay
-- Paypal
+- **Programming language** — TypeScript
+- **Development tools** — Nx, Oxlint
+- **Payment integrations** — Google Pay, PayPal
 
-## 3. Development Guide
+## 3. Glossary
 
-### 3.1. Keep Contracts Separate
+**MUST** indicates a requirement. **MUST NOT** indicates a prohibition. **SHOULD** indicates a recommendation. **MAY** indicates an option.
 
-It is up to you how to split modules into libs, but you still **MUST** keep contracts in separate libs.
+## 4. Module Boundary Rules Guide
 
-Avoid this structure:
+### 4.1. Overview
 
-```
-packages/
-  your-package/
-    your-lib/
-      src/
-        lib/
-          abstract/
-            your-contract.interface.ts
-          your-implementation.class.ts
-```
+> _**NOTE:**_
+>
+> _Before you begin, familiarize yourself with [Nx module boundaries enforcement](https://nx.dev/docs/features/enforce-module-boundaries)._
 
-And use this structure instead:
+This project uses an allowlist to manage lib dependencies. Which means libs **with no tags assigned** to them:
 
-```
-packages/
-  your-package/
-    your-lib-contract/
-      src/
-        lib/
-          abstract/
-              your-contract.interface.ts
-    your-lib-implementation/
-      src/
-        lib/
-          your-implementation.class.ts
-```
+- **cannot import** any other lib;
+- **cannot be imported** by any other lib.
 
-### 3.2. Modules Boundary Rules
+The following sections explain how to allow cross-lib dependencies.
 
-Before you start, you must learn how [NX module boundaries enforcement](https://nx.dev/docs/features/enforce-module-boundaries) (tagging) works.
+### 4.2. Tag Your Lib With Predefined Tags
 
-#### 3.2.1. Default Boundaries
+#### 4.2.1 Overview
 
-This project uses an allowlist-based approach to libs dependency management. Hence all libraries are **private by default**. It means that default behavior for a lib is:
+There are 2 **required** predefined tags that you **MUST** assign to your lib:
 
-- it **can not** be imported by ANY other lib even inside one package;
-- it **can not** import ANY other lib even inside one package.
+- `package:PACKAGE_NAME` - Unites libs of **the same package**;
+- `type:*` - Enforces SOLID Principles.
 
-Bellow you'll learn how to make your lib exposed to other libs from _YOUR PACKAGE_ as well as to other libs from _OTHER PACKAGES_ _(if needed)_.
+#### 4.2.2. `package:YOUR_PACKAGE_NAME`
 
-#### 3.2.2. Setup Your Lib Boundaries _(required and optional predefined tags)_
+`package:YOUR_PACKAGE_NAME` allows libs within **the same package** to import each other.
 
-- Your lib **MUST** have the following required **predefined** tags:
-  - `package:YOUR_PACKAGE_NAME` - allows your lib to import other libs _(and vice versa)_ within a single package;
-  - `type:*` - restricts your lib from importing other libs with inappropriate `type:*` tags _(and vice versa)_.
-- Your lib **MAY** have the following optional **predefined** tags:
-  - `package:YOUR_PACKAGE_NAME:public` - allows your lib to be imported by _OTHER PACKAGES_ _(if they added this tag to their boundary rules)_;
-  - `package:OTHER_PACKAGE_NAME:public` - allows your lib to import other libs from _OTHER PACKAGE_ _(if they have this tag too)_;
-- Your lib **MAY** have any number of your **custom** tags.
-
-See predefined tags explanation bellow.
-
-#### 3.2.3. Predefined Tag `package:YOUR_PACKAGE_NAME`
-
-To let your lib to import other libs from _YOUR PACKAGE_ and vice versa, **EACH** lib in your package **MUST** have the `package:YOUR_PACKAGE_NAME` tag _(replace `YOUR_PACKAGE_NAME` with the actual name of your package)_.
+**EACH** lib in your package **MUST** have the `package:YOUR_PACKAGE_NAME` tag _(replace `YOUR_PACKAGE_NAME` with the lower-case-dash-separated-name of your package)_.
 
 > _**Example:**_
 >
-> _YOUR PACKAGE contains 2 libs:_
+> _Consider a package containing two libs._
 >
-> - _`packages/your-awesome-package/lib-1`,_
-> - _`packages/your-awesome-package/lib-2`,_
+> - _`packages/your-awesome-package/lib-1`_
+> - _`packages/your-awesome-package/lib-2`_
 >
-> _both of these libs **MUST** have the `package:your-awesome-package` tag._
+> _Both libs **MUST** have the `package:your-awesome-package` tag._
 
-_**Important:**_
+#### 4.2.3. `type:*`
 
-_Whenever you create a new package (not lib) you **MUST** add a new rule to `@nx/enforce-module-boundaries` which you can find in `.oxlintrc.json` file._
+> _**HINT:**_
+>
+> _Before you begin, familiarize yourself with [SOLID Principles](https://en.wikipedia.org/wiki/SOLID)._
 
-_Your rule **MUST** look like this:_
+Type tags are supposed to help the project to follow the Clean Code architecture and enforce SOLID Principles.
 
-```json
-// .oxlintrc.json
+Each lib in your package **MUST** have **EXACTLY ONE** of the following `type:*` tags.
 
-// ...
-// },
+| Tag                        | Lib Purpose                                     |
+| -------------------------- | ----------------------------------------------- |
+| `type:contract`            | Defines contracts (abstractions).               |
+| `type:impl:composition`    | Implements a composition root or an use case.   |
+| `type:impl:factory`        | Implements a factory.                           |
+| `type:impl:factory-target` | Implements class(es) instantiated by a factory. |
+| `type:impl:general`        | Contains other implementations.                 |
+
+Type tags have boundary constraints, which means that your lib of a certain type can import only libs of a few specific types. The table bellow represents these constraints:
+
+| Your Lib ↓ / Can depend on → | Composition | Factory | Factory target | General | Contract |
+| ---------------------------- | :---------: | :-----: | :------------: | :-----: | :------: |
+| **Composition**              |     ✅      |   ✅    |       ❌       |   ✅    |    ✅    |
+| **Factory**                  |     ❌      |   ❌    |       ✅       |   ❌    |    ✅    |
+| **Factory target**           |     ❌      |   ❌    |       ❌       |   ❌    |    ✅    |
+| **General**                  |     ❌      |   ❌    |       ❌       |   ❌    |    ✅    |
+| **Contract**                 |     ❌      |   ❌    |       ❌       |   ❌    |    ✅    |
+
+> _**HINT:**_
+>
+> _If your lib needs functionality from another lib it **cannot** import according to the type dependency restrictions, then it **SHOULD** depend on a contract while implementation **SHOULD** be supplied from a composition root._
+
+### 4.3. Boundary Rules for a New Package
+
+Whenever you create a new package _(read as: "the first lib inside a new package")_ you **MUST** add a package-level dependency constraint to the `@nx/enforce-module-boundaries` rule in `/.oxlintrc.json` file at the project root:
+
+```diff
 {
-  "sourceTag": "package:YOUR_PACKAGE_NAME",
-  "onlyDependOnLibsWithTags": [
-    "package:YOUR_PACKAGE_NAME",
-    "// other",
-    "// tags",
-    "// go",
-    "// here",
-  ]
-},
-// {
-// ...
+  "rules": {
+    "@nx/enforce-module-boundaries": [
+      "error",
+      {
+        "depConstraints": [
+          // ...other rules
++         {
++           "sourceTag": "package:YOUR_PACKAGE_NAME",
++           "onlyDependOnLibsWithTags": [
++             "package:YOUR_PACKAGE_NAME",
++           ],
++         },
+          // ...other rules
+        ]
+      }
+    ]
+  }
+}
 ```
 
-#### 3.2.4. Predefined Tag `type:*`
-
-Each lib in your package **MUST** be tagged with **EXACTLY ONE** of the following `type:*` tags:
-
-- `type:contract` - for libs defining contracts and abstractions;
-- `type:impl:composition` - for libs implementing composition roots and use-cases;
-- `type:impl:factory` - for libs implementing factories;
-- `type:impl:factory-target` - for libs implementing classes that are supposed to be instantiated with a factory;
-- `type:impl:general` - for other implementation libs.
-
-`type:*` boundaries are enforced as specified in this table:
-
-|                                                   | Your lib <br> `type:` <br> `impl:composition` | Your lib <br> `type:` <br> `impl:factory` | Your lib <br> `type:` <br> `impl:factory-target` | Your lib <br> `type:` <br> `impl:general` | Your lib <br> `type:` <br> `contract` |
-| ------------------------------------------------- | :-------------------------------------------: | :---------------------------------------: | :----------------------------------------------: | :---------------------------------------: | :-----------------------------------: |
-| **Can depend on** <br> `type:impl:composition`    |                      ✅                       |                    ❌                     |                        ❌                        |                    ❌                     |                  ❌                   |
-| **Can depend on** <br> `type:impl:factory`        |                      ✅                       |                    ❌                     |                        ❌                        |                    ❌                     |                  ❌                   |
-| **Can depend on** <br> `type:impl:factory-target` |                      ❌                       |                    ✅                     |                        ❌                        |                    ❌                     |                  ❌                   |
-| **Can depend on** <br> `type:impl:general`        |                      ✅                       |                    ❌                     |                        ❌                        |                    ❌                     |                  ❌                   |
-| **Can depend on** <br> `type:contract`            |                      ✅                       |                    ✅                     |                        ✅                        |                    ✅                     |                  ✅                   |
-
-#### 3.2.5. Predefined Tag `package:YOUR_PACKAGE_NAME:public`
-
-You **MAY** explicitly mark a lib from _YOUR PACKAGE_ as **public** to make it importable by libs from _OTHER PACKAGES_.
-
-To make a lib from _YOUR PACKAGE_ public add the `package:YOUR_PACKAGE_NAME:public` tag to its tags _(replace `YOUR_PACKAGE_NAME` with the name of your lib. Ex: `package:your-awesome-package:public`)_.
+Replace `YOUR_PACKAGE_NAME` with a lower-case-dash-separated-name of your package.
 
 > _**Note:**_
 >
-> _Adding this tag to a lib from YOUR PACKAGE makes it public, but OTHER PACKAGES still can't import it. To make import possible they must add YOUR `package:YOUR_PACKAGE_NAME:public` tag to THEIR boundary rules. You'll learn this in the next section (3.2.6)._
-
-### 3.2.6. Importing Libs From _OTHER PACKAGES_
-
-There are 2 conditions that should be met before you can import a lib from _OTHER PACKAGE_:
-
-**Condition 1: The lib from _OTHER PACKAGE_ must be public.**
-
-This is explained in the section above _(3.2.5)_.
-
-**Condition 2: _YOUR PACKAGE_ must whitelist the _OTHER PACKAGE_ you want to import a lib from.**
-
-You can whitelist the _OTHER PACKAGE_ public libs imports by adding the `package:OTHER_PACKAGE_NAME:public` tag to boundary rules of _YOUR PACKAGE_. Boundary rules are defined in `@nx/enforce-module-boundaries` which you can find in `.oxlintrc.json` file.
-
-_YOUR PACKAGE_ boundary rules look like this at the moment:
-
-```json
-// .oxlintrc.json
-
-// ...
-{
-  "sourceTag": "package:YOUR_PACKAGE_NAME",
-  "onlyDependOnLibsWithTags": [
-    "package:YOUR_PACKAGE_NAME",
-    "// some",
-    "// other",
-    "// tags",
-    "// here"
-  ]
-},
-// ...
-```
-
-You should add the `package:OTHER_PACKAGE_NAME:public` tag inside `onlyDependOnLibsWithTags`. Now it looks like this:
-
-```json
-// .oxlintrc.json
-
-// ...
-{
-  "sourceTag": "package:YOUR_PACKAGE_NAME",
-  "onlyDependOnLibsWithTags": [
-    "package:YOUR_PACKAGE_NAME",
-    "package:OTHER_PACKAGE_NAME:public", // now we can import OTHER PACKAGE's public libs
-    "// some",
-    "// other",
-    "// tags",
-    "// here"
-  ]
-},
-// ...
-```
+> _Creating a lib within an **existing package** does not require a new package-level constraint._
