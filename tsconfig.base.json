@@ -63,6 +63,9 @@
       ],
       "paypal-order-capturer-contract": [
         "./packages/paypal-order/capturer-contract/src/index.ts"
+      ],
+      "paypal-order-approver-contract": [
+        "./packages/paypal-order/approver-contract/src/index.ts"
       ]
     }
   }
