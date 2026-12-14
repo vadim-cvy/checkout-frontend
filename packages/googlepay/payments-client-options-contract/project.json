@@ -3,7 +3,7 @@
   "$schema": "../../../node_modules/nx/schemas/project-schema.json",
   "sourceRoot": "packages/googlepay/payments-client-options-contract/src",
   "projectType": "library",
-  "tags": ["package:googlepay", "googlepay:public", "type:contract"],
+  "tags": ["package:googlepay", "type:contract"],
   "// targets": "to see all targets run: nx show project googlepay-payments-client-options-contract --web",
   "targets": {}
 }
