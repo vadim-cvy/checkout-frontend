@@ -1,3 +1,3 @@
-export interface ThreeDSecure {
+export interface IThreeDSecure {
   authorize(): Promise<boolean>
 }
