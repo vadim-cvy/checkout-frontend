@@ -1,0 +1,9 @@
+{
+  "name": "paypal-order-capturer-contract",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "packages/paypal-order/capturer-contract/src",
+  "projectType": "library",
+  "tags": ["package:paypal-order", "type:contract"],
+  "// targets": "to see all targets run: nx show project paypal-order-capturer-contract --web",
+  "targets": {}
+}

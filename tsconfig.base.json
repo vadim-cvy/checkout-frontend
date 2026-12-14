@@ -60,6 +60,9 @@
       ],
       "paypal-order-creator-contract": [
         "./packages/paypal-order/creator-contract/src/index.ts"
+      ],
+      "paypal-order-capturer-contract": [
+        "./packages/paypal-order/capturer-contract/src/index.ts"
       ]
     }
   }
