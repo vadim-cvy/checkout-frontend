@@ -23,7 +23,6 @@
             "onlyDependOnLibsWithTags": [
               "type:impl:composition",
               "type:impl:factory",
-              "type:impl:factory-target",
               "type:impl:general",
               "type:contract"
             ]
